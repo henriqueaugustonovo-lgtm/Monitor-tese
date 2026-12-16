@@ -1,0 +1,39 @@
+# =====================================================================
+#  BUSCAS NO GOOGLE NOTÍCIAS (rodam a cada meia hora)
+# ---------------------------------------------------------------------
+#  Formato:   nome que aparece no alerta | o que buscar
+#  Dá pra usar "aspas" pra frase exata, OR (maiúsculo) e site:endereco.com.br
+#  Pra desligar uma busca, ponha # no começo da linha.
+# =====================================================================
+
+# --- Tribunais ---
+STF – tributário | site:stf.jus.br tributário
+STF – repercussão geral | "repercussão geral" tributário
+STJ – tributário | site:stj.jus.br tributário
+STJ – repetitivos | "repetitivo" tributário STJ
+CARF | CARF tributário decisão
+
+# --- Receita e PGFN ---
+Receita – soluções de consulta | "solução de consulta" Receita Federal
+Receita – normas novas | "instrução normativa" Receita Federal tributo
+PGFN | PGFN tributário
+
+# --- Reforma tributária e fim do PIS/COFINS ---
+CBS | CBS "contribuição sobre bens e serviços"
+IBS | IBS "imposto sobre bens e serviços"
+Imposto Seletivo | "imposto seletivo"
+Transição PIS/COFINS | PIS Cofins extinção crédito
+Split payment | "split payment"
+Comitê Gestor do IBS | "comitê gestor" IBS
+
+# --- Teses ---
+Teses tributárias | "tese tributária" OR "teses tributárias"
+Tese do século e filhotes | "tese do século" OR "teses filhotes" OR "tese filhote"
+Exclusão da base de cálculo | "exclusão" "base de cálculo" tributo
+Recuperação de tributos | "recuperação de tributos" OR "recuperação tributária" OR "repetição de indébito"
+
+# --- Portais jurídicos ---
+JOTA – tributário | site:jota.info tributário
+Conjur – tributário | site:conjur.com.br tributário
+Migalhas – tributário | site:migalhas.com.br tributário
+Valor – legislação e tributos | site:valor.globo.com tributário

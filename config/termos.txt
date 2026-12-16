@@ -1,0 +1,149 @@
+# =====================================================================
+#  PALAVRAS QUE O ROBÔ PROCURA
+# ---------------------------------------------------------------------
+#  • Pode escrever com ou sem acento, maiúscula ou minúscula: dá na mesma.
+#  • Um * no fim pega as variações:  tribut*  = tributo, tributário, tributação...
+#  • Linhas que começam com # são só comentários.
+#  • Depois de mudar, clique em "Commit changes": vale a partir da próxima rodada.
+# =====================================================================
+
+
+[tributo]
+# A notícia só entra na conta se tiver PELO MENOS UMA destas palavras.
+tribut*
+imposto*
+contribuição social
+contribuições sociais
+contribuição previdenciária
+contribuições previdenciárias
+PIS
+COFINS
+CBS
+IBS
+ICMS
+ISS
+ISSQN
+IPI
+IRPJ
+CSLL
+IOF
+ITCMD
+ITBI
+IPTU
+IRPF
+Simples Nacional
+fisco
+Receita Federal
+PGFN
+CARF
+Fazenda Nacional
+crédito tributário
+execução fiscal
+alíquota*
+split payment
+
+
+[sinal]
+# Formato:   peso | palavra | (opcional) como aparece no alerta
+# A nota da notícia é a SOMA dos pesos das palavras que aparecem nela.
+# Nota alta = carimbo "Tese forte" no site; nota média = aparece no site sem carimbo
+# (os limites ficam em ajustes.txt).
+# Peso negativo diminui a nota.
+
+# --- Tribunais e órgãos ---
+3 | re:\b(stf|supremo)\b | STF
+3 | re:\b(stj|superior tribunal de justica)\b | STJ
+2 | CARF
+3 | Câmara Superior
+1 | TRF*
+
+# --- Cara de tese ---
+5 | repercussão geral
+5 | repetitivo* | repetitivo
+4 | afetação
+3 | re:\btemas? (n\S*\s*)?\d[\d.]*\b | tema numerado
+5 | tese do século
+5 | re:\bteses? filhot | tese filhote
+5 | nova tese
+5 | novas teses
+4 | tese tributária
+4 | teses tributárias
+1 | tese*
+4 | inconstitucional*
+2 | ADI
+2 | ADC
+2 | ADPF
+3 | modulação
+2 | plenário virtual
+1 | pauta*
+1 | julga* | julgamento
+2 | re:\b(decid\w*|decisao|decisoes)\b | decisão
+3 | re:\b(muda\w*|novo|nova|altera\w*|revis\w*|vira\w*) (de |o |seu |no )?(entendimento|jurisprudencia|posicionamento) | mudança de entendimento
+3 | a favor do contribuinte
+3 | favorável ao contribuinte
+3 | re:\bvitoria (do|dos|para o|para os) contribuint | vitória do contribuinte
+1 | contribuinte*
+3 | súmula
+3 | leading case
+2 | precedente
+2 | liminar
+2 | mandado de segurança
+
+# --- Dinheiro pra recuperar ---
+3 | re:\bexclu\w*\b.{0,40}\bda (sua )?(propria )?base\b | exclusão da base
+2 | base de cálculo
+3 | repetição de indébito
+2 | restituição
+2 | compensação
+3 | creditamento
+2 | crédito presumido
+3 | saldo credor
+2 | ressarcimento
+3 | não cumulatividade
+2 | insumo*
+3 | recuperação de tributos
+3 | recuperar tributos
+3 | recuperação de créditos
+1 | crédito*
+2 | oportunidade
+
+# --- Receita e normas novas ---
+3 | solução de consulta
+2 | COSIT
+3 | parecer normativo
+2 | instrução normativa
+2 | regulament* | regulamentação
+2 | Lei Complementar 214
+2 | LC 214
+2 | PLP 108
+2 | comitê gestor
+
+# --- Reforma tributária e fim do PIS/COFINS ---
+2 | transição
+3 | estoque
+2 | split payment
+2 | imposto seletivo
+1 | CBS
+1 | IBS
+3 | re:\bextin\w* (do|da|de|dos) (pis|cofins) | extinção do PIS/COFINS
+
+# --- Diminuem a nota ---
+-2 | podcast
+-2 | webinar
+-3 | patrocinado
+
+
+[ignorar]
+# Se aparecer qualquer uma destas, a notícia é descartada na hora.
+concurso público
+concursos públicos
+inscrições abertas
+vaga de emprego
+vagas de emprego
+curso gratuito
+lote de restituição
+lotes de restituição
+lote residual
+declaração do imposto de renda
+declaração do IR
+malha fina

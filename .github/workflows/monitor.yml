@@ -1,0 +1,67 @@
+name: Radar de teses tributárias
+
+on:
+  schedule:
+    # A cada 30 minutos (nos minutos 7 e 37 de cada hora, fugindo do pico do GitHub).
+    - cron: "7,37 * * * *"
+  # Botão "Run workflow" pra rodar na hora, sem esperar.
+  workflow_dispatch: {}
+
+concurrency:
+  group: radar-teses
+  cancel-in-progress: false
+
+jobs:
+  rodar:
+    name: Procurar teses
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar o robô
+        uses: actions/checkout@v4
+
+      - name: Procurar teses e atualizar o site
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          WHATSAPP_NUMERO: ${{ secrets.WHATSAPP_NUMERO }}
+          WHATSAPP_APIKEY: ${{ secrets.WHATSAPP_APIKEY }}
+        run: python3 robo.py
+
+      - name: Guardar a memória do robô
+        if: always()
+        run: |
+          git config user.name "robo-teses"
+          git config user.email "robo-teses@users.noreply.github.com"
+          for arquivo in dados/estado.json site/dados.json; do
+            if [ -f "$arquivo" ]; then git add "$arquivo"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "Nada novo pra guardar."
+          else
+            git commit -q -m "Memória do robô: $(date -u +'%Y-%m-%d %H:%M') UTC"
+            git pull -q --rebase
+            git push -q
+          fi
+
+      - name: Empacotar o site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  publicar:
+    name: Publicar o site
+    needs: rodar
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: publicar
+        uses: actions/deploy-pages@v4

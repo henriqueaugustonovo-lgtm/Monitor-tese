@@ -1,0 +1,12 @@
+# =====================================================================
+#  AJUSTES DO ROBÔ  (mude o número depois do = e salve)
+# =====================================================================
+
+nota_alerta = 8              # nota mínima pra ganhar o carimbo "Tese forte" (e aviso no WhatsApp, se ligado)
+nota_resumo = 4              # nota mínima pra aparecer no site (abaixo disso, descarta)
+dias_no_site = 90            # por quantos dias uma notícia fica no site
+dias_busca = 2               # quantos dias pra trás o Google Notícias olha a cada rodada
+
+# Só valem se o aviso no WhatsApp estiver ligado (passo opcional do LEIA-ME):
+horario_resumo = 8           # hora do resumo diário no WhatsApp (horário de Brasília)
+max_alertas_por_rodada = 3   # trava contra enxurrada de mensagens

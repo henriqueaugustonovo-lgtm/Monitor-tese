@@ -1,0 +1,12 @@
+# =====================================================================
+#  FEEDS DIRETOS DOS SITES (RSS)
+# ---------------------------------------------------------------------
+#  Formato:   nome | endereço do feed
+#  As buscas do Google Notícias (buscas.txt) já cobrem esses sites; isto é
+#  um reforço. O rodapé do site mostra se algum não respondeu — aí é só
+#  apagar a linha ou pôr # na frente.
+# =====================================================================
+
+JOTA (feed) | https://www.jota.info/feed
+Conjur (feed) | https://www.conjur.com.br/feed/
+Receita Federal – notícias (feed) | https://www.gov.br/receitafederal/pt-br/assuntos/noticias/RSS

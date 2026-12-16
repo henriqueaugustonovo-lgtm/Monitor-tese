@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Radar de teses tributárias</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F3F5F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141A30" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Radar de teses">
+<link rel="preload" href="fontes/literata-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: "Literata"; font-weight: 400; font-display: swap; src: url("fontes/literata-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Literata"; font-weight: 600; font-display: swap; src: url("fontes/literata-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 400; font-display: swap; src: url("fontes/atkinson-hyperlegible-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible"; font-weight: 700; font-display: swap; src: url("fontes/atkinson-hyperlegible-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --papel: #F3F5F7;
+  --tinta: #1B2340;
+  --grafite: #5A6275;
+  --carimbo: #5B36B0;
+  --carimbo-fundo: #ECE6F8;
+  --linha: #D8DDE6;
+  --campo: #FFFFFF;
+  --alerta: #8A4B00;
+  --serifa: "Literata", Georgia, "Times New Roman", serif;
+  --ui: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #141A30;
+    --tinta: #E7E9F2;
+    --grafite: #A3AAC0;
+    --carimbo: #B7A0FF;
+    --carimbo-fundo: #2A2550;
+    --linha: #2B3352;
+    --campo: #1C2340;
+    --alerta: #F2B66D;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--papel);
+  color: var(--tinta);
+  font: 400 1.0625rem/1.5 var(--ui);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.coluna { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--carimbo); outline-offset: 2px; border-radius: 3px; }
+
+/* Topo */
+.topo { padding-top: 1.75rem; padding-bottom: .5rem; }
+.topo h1 {
+  margin: 0;
+  font: 600 1.875rem/1.12 var(--serifa);
+  letter-spacing: -0.015em;
+  max-width: 14ch;
+}
+.situacao { margin: .6rem 0 0; color: var(--grafite); font-size: .9375rem; display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
+.situacao.velho { color: var(--alerta); }
+.botao-texto {
+  font: 700 .9375rem/1 var(--ui); color: var(--carimbo); background: none; border: 0;
+  padding: .35rem 0; cursor: pointer; text-decoration: underline; text-underline-offset: .2em;
+}
+
+/* Controles (grudam no topo ao rolar) */
+.controles {
+  position: sticky; top: 0; z-index: 2;
+  background: var(--papel);
+  padding-top: .75rem; padding-bottom: .75rem;
+  border-bottom: 1px solid var(--linha);
+}
+.busca input {
+  width: 100%;
+  font: 400 1rem/1.3 var(--ui);
+  color: var(--tinta);
+  background: var(--campo);
+  border: 1.5px solid var(--linha);
+  border-radius: 10px;
+  padding: .7rem .85rem;
+  -webkit-appearance: none; appearance: none;
+}
+.busca input::placeholder { color: var(--grafite); }
+.busca input:focus { border-color: var(--carimbo); outline: none; }
+.filtros { display: flex; gap: .5rem; margin-top: .65rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.filtros::-webkit-scrollbar { display: none; }
+.abas { display: inline-flex; flex: none; border: 1.5px solid var(--tinta); border-radius: 999px; overflow: hidden; }
+.abas button {
+  font: 700 .9375rem/1 var(--ui); color: var(--tinta); background: transparent;
+  border: 0; padding: .55rem .9rem; cursor: pointer; white-space: nowrap;
+}
+.abas button[aria-selected="true"] { background: var(--tinta); color: var(--papel); }
+.abas .n { font-weight: 400; opacity: .75; margin-left: .15rem; }
+.tema {
+  flex: none;
+  font: 400 .9375rem/1 var(--ui); color: var(--tinta); background: transparent;
+  border: 1.5px solid var(--linha); border-radius: 999px; padding: .55rem .8rem; cursor: pointer; white-space: nowrap;
+}
+.tema[aria-pressed="true"] { border-color: var(--carimbo); color: var(--carimbo); font-weight: 700; background: var(--carimbo-fundo); }
+
+/* Lista */
+main { padding-bottom: 1rem; min-height: 40vh; }
+.dia {
+  margin: 1.75rem 0 0;
+  font: 700 .9375rem/1.3 var(--ui);
+  color: var(--tinta);
+  padding-bottom: .4rem;
+  border-bottom: 2px solid var(--tinta);
+}
+.dia span { font-weight: 400; color: var(--grafite); margin-left: .35rem; }
+.item { position: relative; padding: 1rem 0 1.05rem; border-bottom: 1px solid var(--linha); }
+.item h3 { margin: 0; font: 400 1.125rem/1.38 var(--serifa); }
+.item.forte h3 { font-weight: 600; }
+.item h3 a { text-decoration: none; }
+.item h3 a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.item.novo::before {
+  content: ""; position: absolute; left: -.85rem; top: 1.55rem;
+  width: .45rem; height: .45rem; border-radius: 50%; background: var(--carimbo);
+}
+.item.forte.novo::before { top: 3.3rem; }
+.meta { margin: .4rem 0 0; display: flex; flex-wrap: wrap; gap: .2rem .9rem; font-size: .875rem; color: var(--grafite); }
+.meta .veiculo { color: var(--tinta); font-weight: 700; }
+.meta .nova { color: var(--carimbo); font-weight: 700; }
+.motivos { margin: .3rem 0 0; font-size: .875rem; color: var(--grafite); }
+
+/* O carimbo */
+.carimbo {
+  display: inline-block;
+  margin: 0 0 .55rem .1rem;
+  font: 700 .8125rem/1 var(--ui);
+  letter-spacing: .05em;
+  color: var(--carimbo);
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 3px;
+  padding: .32rem .55rem .28rem;
+  transform: rotate(-2.5deg);
+  transform-origin: left center;
+}
+.carimbo.batendo { animation: bate .5s cubic-bezier(.2, .9, .3, 1.3) both; }
+@keyframes bate {
+  0%   { transform: rotate(-9deg) scale(1.6); opacity: 0; }
+  60%  { opacity: 1; }
+  100% { transform: rotate(-2.5deg) scale(1); opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .carimbo.batendo { animation: none; } }
+
+.mais { display: block; margin: 1.25rem auto 0; }
+
+/* Estados vazios e erros */
+.aviso { padding: 2.25rem 0 1rem; }
+.aviso p { margin: 0 0 .75rem; max-width: 34ch; font: 400 1.125rem/1.45 var(--serifa); }
+.aviso .acoes { display: flex; flex-direction: column; align-items: flex-start; gap: .25rem; }
+
+/* Rodapé */
+footer { color: var(--grafite); font-size: .875rem; padding-top: 1.25rem; padding-bottom: 2.5rem; border-top: 1px solid var(--linha); margin-top: 1rem; }
+footer p { margin: 0 0 .6rem; max-width: 60ch; }
+footer details { margin-top: .9rem; }
+footer summary { cursor: pointer; color: var(--tinta); font-weight: 700; }
+footer details p { margin-top: .5rem; }
+</style>
+</head>
+<body>
+
+<header class="topo coluna">
+  <h1>Radar de teses tributárias</h1>
+  <p class="situacao" id="situacao"><span id="atualizado">Carregando…</span>
+    <button class="botao-texto" id="atualizar" type="button">Atualizar</button></p>
+</header>
+
+<div class="controles">
+  <div class="coluna">
+    <label class="busca">
+      <span class="sr">Filtrar notícias</span>
+      <input id="busca" type="search" placeholder="Filtrar por assunto, tributo, tribunal…" autocomplete="off" enterkeyhint="search">
+    </label>
+    <div class="filtros" id="filtros">
+      <div class="abas" role="tablist" aria-label="Quais notícias mostrar">
+        <button type="button" role="tab" id="aba-fortes" data-aba="fortes" aria-selected="true">Fortes<span class="n" id="n-fortes"></span></button>
+        <button type="button" role="tab" id="aba-todas" data-aba="todas" aria-selected="false">Todas<span class="n" id="n-todas"></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main class="coluna" id="lista" aria-live="polite"></main>
+
+<footer class="coluna" id="rodape">
+  <p id="fontes"></p>
+  <p>O robô procura de novo a cada meia hora. As notícias ficam aqui por <span id="dias">90</span> dias. Tese forte é a que somou nota <span id="nota">8</span> ou mais nas palavras do robô; vale sempre conferir a fonte.</p>
+  <details>
+    <summary>Usar como aplicativo no celular</summary>
+    <p><strong>Android:</strong> no Chrome, toque no menu ⋮ e em “Adicionar à tela inicial”.</p>
+    <p><strong>iPhone:</strong> no Safari, toque em Compartilhar e em “Adicionar à Tela de Início”.</p>
+  </details>
+</footer>
+
+<script>
+"use strict";
+
+const TEMAS = [
+  { id: "stf", nome: "STF", rx: /\b(stf|supremo)\b/ },
+  { id: "stj", nome: "STJ", rx: /\b(stj|superior tribunal de justica)\b/ },
+  { id: "carf", nome: "CARF", rx: /\bcarf\b|camara superior/ },
+  { id: "receita", nome: "Receita e PGFN", rx: /receita|\bpgfn\b|solucao de consulta|instrucao normativa|\bcosit\b|parecer normativo/ },
+  { id: "reforma", nome: "Reforma tributária", rx: /\b(cbs|ibs)\b|imposto seletivo|split payment|reforma tributaria|comite gestor|transicao|extin\w* (do|da|de|dos) (pis|cofins)|\blc 214\b|lei complementar 214|plp 108/ },
+];
+const POR_PAGINA = 120;
+const FUSO = "America/Sao_Paulo";
+
+const armazem = (tipo) => ({
+  ler(k) { try { return window[tipo].getItem(k); } catch (e) { return null; } },
+  gravar(k, v) { try { window[tipo].setItem(k, v); } catch (e) { /* navegador sem armazenamento: segue sem lembrar */ } },
+});
+const local = armazem("localStorage");
+const sessao = armazem("sessionStorage");
+
+const $ = (id) => document.getElementById(id);
+const norm = (s) => (s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+function el(tag, attrs, ...filhos) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k === "class") n.className = v; else n.setAttribute(k, v);
+  }
+  for (const f of filhos) if (f != null && f !== false) n.append(f);
+  return n;
+}
+
+const fmtDia = new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, year: "numeric", month: "2-digit", day: "2-digit" });
+const fmtHora = new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, hour: "2-digit", minute: "2-digit" });
+const fmtLongo = new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, weekday: "long", day: "numeric", month: "long" });
+const fmtCurto = new Intl.DateTimeFormat("pt-BR", { timeZone: FUSO, day: "numeric", month: "long" });
+const chaveDia = (d) => fmtDia.format(d);
+function nomeDia(d) {
+  const hoje = new Date();
+  const ontem = new Date(hoje.getTime() - 864e5);
+  if (chaveDia(d) === chaveDia(hoje)) return ["Hoje", fmtCurto.format(d)];
+  if (chaveDia(d) === chaveDia(ontem)) return ["Ontem", fmtCurto.format(d)];
+  const t = fmtLongo.format(d);
+  return [t.charAt(0).toUpperCase() + t.slice(1), ""];
+}
+function quando(d) {
+  const [dia] = nomeDia(d);
+  const hora = fmtHora.format(d);
+  if (dia === "Hoje") return `hoje às ${hora}`;
+  if (dia === "Ontem") return `ontem às ${hora}`;
+  return `em ${fmtCurto.format(d)} às ${hora}`;
+}
+
+const estado = {
+  dados: null,
+  itens: [],
+  aba: local.ler("radar-aba") || "",
+  tema: "",
+  busca: "",
+  limite: POR_PAGINA,
+  base: "",
+  carregadoEm: 0,
+  jaBateu: false,
+};
+
+// Botões de tema
+const filtros = $("filtros");
+for (const t of TEMAS) {
+  const b = el("button", { type: "button", class: "tema", "aria-pressed": "false", "data-tema": t.id }, t.nome);
+  b.addEventListener("click", () => {
+    estado.tema = estado.tema === t.id ? "" : t.id;
+    for (const x of filtros.querySelectorAll(".tema")) x.setAttribute("aria-pressed", String(x.dataset.tema === estado.tema));
+    estado.limite = POR_PAGINA;
+    desenhar();
+  });
+  filtros.append(b);
+}
+for (const b of document.querySelectorAll(".abas button")) {
+  b.addEventListener("click", () => escolherAba(b.dataset.aba));
+}
+function escolherAba(aba) {
+  estado.aba = aba;
+  local.gravar("radar-aba", aba);
+  for (const x of document.querySelectorAll(".abas button")) x.setAttribute("aria-selected", String(x.dataset.aba === aba));
+  estado.limite = POR_PAGINA;
+  desenhar();
+}
+let espera;
+$("busca").addEventListener("input", (e) => {
+  clearTimeout(espera);
+  espera = setTimeout(() => { estado.busca = e.target.value.trim(); estado.limite = POR_PAGINA; desenhar(); }, 150);
+});
+$("atualizar").addEventListener("click", () => carregar(true));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - estado.carregadoEm > 5 * 60e3) carregar();
+});
+
+async function carregar(manual) {
+  if (manual) $("atualizado").textContent = "Atualizando…";
+  try {
+    const r = await fetch(`dados.json?t=${Date.now()}`, { cache: "no-store" });
+    if (r.status === 404) return mostrarAviso("O robô ainda não rodou nenhuma vez. No GitHub, abra a aba Actions e clique em Run workflow. Em uns dois minutos as notícias aparecem aqui.");
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    receber(await r.json());
+  } catch (erro) {
+    if (estado.dados) { situacao(); return; }
+    mostrarAviso("Não consegui carregar as notícias. Confira a internet e toque em Tentar de novo.", true);
+  }
+}
+
+function receber(dados) {
+  estado.dados = dados;
+  estado.carregadoEm = Date.now();
+  // "Nova" = chegou depois da sua última visita (lembrado só neste aparelho).
+  let base = sessao.ler("radar-base");
+  if (base === null) { base = local.ler("radar-ultima-visita") || ""; sessao.gravar("radar-base", base); }
+  estado.base = base;
+  local.gravar("radar-ultima-visita", dados.atualizado_em || "");
+
+  estado.itens = (dados.itens || [])
+    .filter((i) => /^https?:\/\//.test(i.link || ""))
+    .map((i) => {
+      const quandoIso = i.data || i.achado_em;
+      return {
+        ...i,
+        quando: new Date(quandoIso),
+        novo: Boolean(base) && i.achado_em > base,
+        texto: norm(`${i.titulo} ${i.veiculo} ${i.fonte} ${(i.motivos || []).join(" ")}`),
+      };
+    })
+    .filter((i) => !isNaN(i.quando));
+
+  const fortes = estado.itens.filter((i) => i.forte).length;
+  $("n-fortes").textContent = ` ${fortes}`;
+  $("n-todas").textContent = ` ${estado.itens.length}`;
+  if (!estado.aba) estado.aba = fortes ? "fortes" : "todas";
+  for (const x of document.querySelectorAll(".abas button")) x.setAttribute("aria-selected", String(x.dataset.aba === estado.aba));
+  $("dias").textContent = dados.dias_no_site || 90;
+  $("nota").textContent = dados.nota_alerta || 8;
+  situacao();
+  rodape();
+  desenhar();
+}
+
+function situacao() {
+  const d = estado.dados;
+  if (!d || !d.atualizado_em) return;
+  const quandoAtualizou = new Date(d.atualizado_em);
+  const horas = (Date.now() - quandoAtualizou) / 36e5;
+  const p = $("situacao");
+  p.classList.toggle("velho", horas > 3);
+  $("atualizado").textContent = horas > 3
+    ? `O robô não roda desde ${quando(quandoAtualizou)}. Confira a aba Actions no GitHub.`
+    : `Atualizado ${quando(quandoAtualizou)}.`;
+}
+
+function rodape() {
+  const f = (estado.dados && estado.dados.fontes) || {};
+  if (!f.total) return;
+  let t = `${f.ok} de ${f.total} fontes respondendo.`;
+  const problema = [...(f.com_problema || []), ...(f.sem_resposta || [])];
+  if (problema.length) t += ` Sem resposta: ${problema.join(", ")}.`;
+  $("fontes").textContent = t;
+}
+
+function filtrar() {
+  const tema = TEMAS.find((t) => t.id === estado.tema);
+  const termos = norm(estado.busca).split(/\s+/).filter(Boolean);
+  return estado.itens.filter((i) =>
+    (estado.aba !== "fortes" || i.forte) &&
+    (!tema || tema.rx.test(i.texto)) &&
+    termos.every((t) => i.texto.includes(t)));
+}
+
+function desenhar() {
+  const lista = $("lista");
+  lista.replaceChildren();
+  if (!estado.dados) return;
+  const itens = filtrar();
+
+  if (!itens.length) {
+    const acoes = el("div", { class: "acoes" });
+    let msg;
+    if (estado.busca) {
+      msg = `Nada aqui sobre “${estado.busca}”${estado.aba === "fortes" ? " entre as teses fortes" : ""}.`;
+      const url = `https://news.google.com/search?q=${encodeURIComponent(estado.busca)}&hl=pt-BR&gl=BR&ceid=BR:pt-419`;
+      acoes.append(el("a", { class: "botao-texto", href: url, target: "_blank", rel: "noopener" }, `Procurar “${estado.busca}” no Google Notícias`));
+    } else if (!estado.itens.length) {
+      msg = "O robô já está rodando, mas ainda não achou nada com cara de tese. Volte daqui a pouco.";
+    } else {
+      msg = estado.aba === "fortes"
+        ? "Nenhuma tese forte com esse filtro por enquanto."
+        : "Nenhuma notícia com esse filtro por enquanto.";
+    }
+    if (estado.aba === "fortes" && estado.itens.length) {
+      const b = el("button", { type: "button", class: "botao-texto" }, "Ver todas as notícias");
+      b.addEventListener("click", () => escolherAba("todas"));
+      acoes.prepend(b);
+    }
+    lista.append(el("div", { class: "aviso" }, el("p", {}, msg), acoes));
+    return;
+  }
+
+  let diaAtual = "";
+  const animar = !estado.jaBateu;
+  for (const i of itens.slice(0, estado.limite)) {
+    const k = chaveDia(i.quando);
+    if (k !== diaAtual) {
+      diaAtual = k;
+      const [nome, data] = nomeDia(i.quando);
+      lista.append(el("h2", { class: "dia" }, nome, data ? el("span", {}, data) : null));
+    }
+    const carimbo = i.forte ? el("span", { class: "carimbo" + (animar && i.novo ? " batendo" : "") }, "Tese forte") : null;
+    const meta = el("p", { class: "meta" },
+      el("span", { class: "veiculo" }, i.veiculo || i.fonte),
+      el("span", {}, fmtHora.format(i.quando)),
+      i.novo ? el("span", { class: "nova" }, "nova") : null);
+    const motivos = (i.motivos || []).length ? el("p", { class: "motivos" }, `Entrou por: ${i.motivos.join(", ")}`) : null;
+    lista.append(el("article", { class: "item" + (i.forte ? " forte" : "") + (i.novo ? " novo" : "") },
+      carimbo,
+      el("h3", {}, el("a", { href: i.link, target: "_blank", rel: "noopener" }, i.titulo)),
+      meta,
+      motivos));
+  }
+  estado.jaBateu = true;
+
+  if (itens.length > estado.limite) {
+    const b = el("button", { type: "button", class: "botao-texto mais" }, `Mostrar mais ${Math.min(POR_PAGINA, itens.length - estado.limite)}`);
+    b.addEventListener("click", () => { estado.limite += POR_PAGINA; desenhar(); });
+    lista.append(b);
+  }
+}
+
+function mostrarAviso(texto, comBotao) {
+  $("atualizado").textContent = "";
+  const acoes = el("div", { class: "acoes" });
+  if (comBotao) {
+    const b = el("button", { type: "button", class: "botao-texto" }, "Tentar de novo");
+    b.addEventListener("click", () => carregar(true));
+    acoes.append(b);
+  }
+  $("lista").replaceChildren(el("div", { class: "aviso" }, el("p", {}, texto), acoes));
+}
+
+carregar();
+</script>
+</body>
+</html>
