@@ -1,18 +1,18 @@
 {
  "fontes": {
   "CARF": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "CBS": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Comitê Gestor do IBS": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Conjur (feed)": {
@@ -21,23 +21,23 @@
    "ja_funcionou": true
   },
   "Conjur – tributário": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Exclusão da base de cálculo": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "IBS": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Imposto Seletivo": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 429: Too Many Requests",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "JOTA (feed)": {
@@ -46,18 +46,18 @@
    "ja_funcionou": true
   },
   "JOTA – tributário": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Migalhas – tributário": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "PGFN": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Receita Federal – notícias (feed)": {
@@ -66,68 +66,68 @@
    "ja_funcionou": true
   },
   "Receita – normas novas": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Receita – soluções de consulta": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Recuperação de tributos": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "STF – repercussão geral": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "STF – tributário": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "STJ – repetitivos": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "STJ – tributário": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Split payment": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Tese do século e filhotes": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Teses tributárias": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Transição PIS/COFINS": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   },
   "Valor – legislação e tributos": {
-   "erro": null,
-   "falhas": 0,
+   "erro": "HTTPError: HTTP Error 503: Service Unavailable",
+   "falhas": 1,
    "ja_funcionou": true
   }
  },
  "ligado_em": "2026-12-16T15:02:41-03:00",
- "ultima_rodada": "2027-01-01T15:07:28-03:00",
+ "ultima_rodada": "2027-01-01T21:05:36-03:00",
  "ultimo_resumo": "2026-12-16",
  "versao": 2,
  "vistos": {
@@ -1132,6 +1132,7 @@
   "133e269d9be5": "2026-12-18",
   "133e7c45ba75": "2027-01-01",
   "1357cb330743": "2027-01-01",
+  "135b0c06ce24": "2027-01-01",
   "135ce1a7625d": "2026-12-27",
   "13627a3f2888": "2026-12-17",
   "13686c5b5dbe": "2026-12-18",
@@ -1270,6 +1271,7 @@
   "163572156bc2": "2026-12-29",
   "1636a29bf76f": "2026-12-27",
   "1639d08b036a": "2026-12-20",
+  "163e204af3dc": "2027-01-01",
   "163ef5e0b75e": "2026-12-28",
   "164bbb756c70": "2026-12-18",
   "16532cfad535": "2026-12-18",
@@ -3224,6 +3226,7 @@
   "3e57b5a8968d": "2026-12-26",
   "3e5e5f4a81e8": "2026-12-16",
   "3e6865e87842": "2026-12-16",
+  "3e6c051a23c6": "2027-01-01",
   "3e6c0e7ed70e": "2026-12-19",
   "3e6fbebc8495": "2026-12-16",
   "3e71ef83ff2e": "2026-12-19",
@@ -4054,6 +4057,7 @@
   "4f6caa1f7320": "2026-12-17",
   "4f6ec19a6945": "2026-12-30",
   "4f7e53d4fea8": "2026-12-19",
+  "4f80fc2f3e3d": "2027-01-01",
   "4f91fe44a87d": "2027-01-01",
   "4f9780b6ce83": "2026-12-29",
   "4f99a80260dd": "2026-12-29",
@@ -4161,6 +4165,7 @@
   "518f5e02d10a": "2026-12-19",
   "51a0ef9d75df": "2026-12-18",
   "51a2569c4f50": "2026-12-18",
+  "51af1ffb350d": "2027-01-01",
   "51b0baa3896d": "2026-12-20",
   "51b756c662bc": "2026-12-20",
   "51bb139a600e": "2026-12-22",
@@ -4721,6 +4726,7 @@
   "5c6bcfab9795": "2026-12-28",
   "5c6d6aefee3b": "2026-12-21",
   "5c71a9b33c28": "2026-12-17",
+  "5c75067abcf3": "2027-01-01",
   "5c77961f3c54": "2026-12-16",
   "5c77cb31703a": "2026-12-16",
   "5c781c606c2a": "2026-12-20",
@@ -4804,6 +4810,7 @@
   "5e1896f1c613": "2026-12-18",
   "5e20697d0566": "2026-12-25",
   "5e2899a46ebc": "2026-12-16",
+  "5e30798b5cd5": "2027-01-01",
   "5e339b24d767": "2026-12-23",
   "5e3429d6ec4e": "2026-12-18",
   "5e36ce9675e4": "2026-12-18",
@@ -6259,6 +6266,7 @@
   "7b49adc1ed18": "2026-12-18",
   "7b4af115cf34": "2026-12-26",
   "7b532523052a": "2026-12-17",
+  "7b5e0604197b": "2027-01-01",
   "7b61b0a807e0": "2026-12-29",
   "7b71a821105a": "2026-12-31",
   "7b853ab9b103": "2026-12-22",
@@ -7498,6 +7506,7 @@
   "94771d67cb95": "2026-12-30",
   "948b484c541a": "2026-12-21",
   "94900afcf2b0": "2026-12-21",
+  "949348877e8b": "2027-01-01",
   "9494442fa9ad": "2026-12-30",
   "9495b0879a5e": "2026-12-16",
   "949ae81fcc28": "2026-12-18",
@@ -11708,6 +11717,7 @@
   "eca0f1630ebb": "2026-12-22",
   "eca11b15d68d": "2026-12-28",
   "eca13e6d6a37": "2026-12-23",
+  "eca44523fdb2": "2027-01-01",
   "ecac1024bcc9": "2026-12-21",
   "ecadc2ddac30": "2026-12-21",
   "ecaeafecf6da": "2026-12-17",
